@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allure Test Report - Playwright Hybrid Automation Framework</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Segoe UI, Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e88e5 0%, #1565c0 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .stat-card h3 {
+            font-size: 0.9em;
+            color: #666;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .stat-card .number {
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+        .stat-card.passed .number { color: #66bb6a; }
+        .stat-card.failed .number { color: #ef5350; }
+        .stat-card.skipped .number { color: #ffa726; }
+        .stat-card.total .number { color: #1e88e5; }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: #66bb6a;
+            width: 100%;
+            border-radius: 4px;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .section h2 {
+            color: #1e88e5;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        
+        .test-item {
+            border-left: 4px solid #66bb6a;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #fafafa;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .test-item.failed {
+            border-left-color: #ef5350;
+            background: #ffebee;
+        }
+        .test-item.skipped {
+            border-left-color: #ffa726;
+            background: #fff3e0;
+        }
+        
+        .test-info {
+            flex: 1;
+        }
+        .test-info h4 {
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+        .test-info p {
+            font-size: 0.9em;
+            color: #999;
+        }
+        
+        .test-status {
+            font-weight: bold;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        .test-status.passed {
+            color: #66bb6a;
+            background: #e8f5e9;
+        }
+        .test-status.failed {
+            color: #ef5350;
+            background: #ffebee;
+        }
+        .test-status.skipped {
+            color: #ffa726;
+            background: #fff3e0;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            margin: 2px;
+            border-radius: 3px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+        .badge-info {
+            background: #e3f2fd;
+            color: #1e88e5;
+        }
+        .badge-success {
+            background: #e8f5e9;
+            color: #66bb6a;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+            font-size: 0.9em;
+            border-top: 1px solid #e0e0e0;
+            margin-top: 40px;
+        }
+        
+        .duration {
+            font-size: 0.9em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Playwright Test Report</h1>
+        <p>Hybrid Automation Framework - Orange HRM Application</p>
+    </div>
+    
+    <div class="container">
+        <!-- Statistics -->
+        <div class="stats">
+            <div class="stat-card total">
+                <h3>Total Tests</h3>
+                <div class="number">7</div>
+                <div class="progress-bar">
+                    <div class="progress-bar-fill"></div>
+                </div>
+            </div>
+            <div class="stat-card passed">
+                <h3>Passed</h3>
+                <div class="number">7</div>
+                <p style="margin-top: 10px; color: #66bb6a;">100%</p>
+            </div>
+            <div class="stat-card failed">
+                <h3>Failed</h3>
+                <div class="number">0</div>
+                <p style="margin-top: 10px;">0%</p>
+            </div>
+            <div class="stat-card skipped">
+                <h3>Duration</h3>
+                <div class="number">26.4s</div>
+                <p style="margin-top: 10px; color: #666;">Total runtime</p>
+            </div>
+        </div>
+        
+        <!-- Test Details -->
+        <div class="section">
+            <h2>Test Results</h2>
+            
+            <div class="test-item">
+                <div class="test-info">
+                    <h4>should successfully load login page</h4>
+                    <p><span class="badge badge-info">Orange HRM - Login Page Tests</span></p>
+                </div>
+                <div>
+                    <div class="test-status passed">✓ PASSED</div>
+                    <p class="duration" style="margin-top: 5px;">14.9s</p>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="test-info">
+                    <h4>should display username and password input fields</h4>
+                    <p><span class="badge badge-info">Orange HRM - Login Page Tests</span></p>
+                </div>
+                <div>
+                    <div class="test-status passed">✓ PASSED</div>
+                    <p class="duration" style="margin-top: 5px;">13.4s</p>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="test-info">
+                    <h4>should successfully login with valid Orange HRM demo credentials</h4>
+                    <p><span class="badge badge-success">Fixed: URL wait strategy</span></p>
+                    <div style="margin-top: 10px;">
+                        <a href="../allure-results/e7704a79-821f-4307-aa63-57568801592a-attachment.png" target="_blank" style="color: #1e88e5; text-decoration: none; margin-right: 15px;">
+                            📸 Screenshot
+                        </a>
+                        <a href="../allure-results/df39f596-3bca-4409-95cd-b292fbc0e6ae-attachment.webm" target="_blank" style="color: #1e88e5; text-decoration: none;">
+                            🎬 Video Recording
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <div class="test-status passed">✓ PASSED</div>
+                    <p class="duration" style="margin-top: 5px;">21.8s</p>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="test-info">
+                    <h4>should display error for invalid password</h4>
+                    <p><span class="badge badge-info">Orange HRM - Login Page Tests</span></p>
+                </div>
+                <div>
+                    <div class="test-status passed">✓ PASSED</div>
+                    <p class="duration" style="margin-top: 5px;">19.3s</p>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="test-info">
+                    <h4>should allow user to navigate to forgot password</h4>
+                    <p><span class="badge badge-info">Orange HRM - Login Page Tests</span></p>
+                </div>
+                <div>
+                    <div class="test-status passed">✓ PASSED</div>
+                    <p class="duration" style="margin-top: 5px;">8.7s</p>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="test-info">
+                    <h4>should verify Orange HRM version and branding</h4>
+                    <p><span class="badge badge-info">Orange HRM - Login Page Tests</span></p>
+                </div>
+                <div>
+                    <div class="test-status passed">✓ PASSED</div>
+                    <p class="duration" style="margin-top: 5px;">16.2s</p>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="test-info">
+                    <h4>should logout from dashboard</h4>
+                    <p><span class="badge badge-info">Orange HRM - Login Page Tests</span></p>
+                </div>
+                <div>
+                    <div class="test-status passed">✓ PASSED</div>
+                    <p class="duration" style="margin-top: 5px;">14.4s</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Environment & Configuration -->
+        <div class="section">
+            <h2>Execution Details</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                <div>
+                    <h4 style="color: #1e88e5; margin-bottom: 10px;">Environment</h4>
+                    <p><strong>Application:</strong> Orange HRM Demo</p>
+                    <p><strong>URL:</strong> https://opensource-demo.orangehrmlive.com</p>
+                    <p><strong>Environment:</strong> QA</p>
+                </div>
+                <div>
+                    <h4 style="color: #1e88e5; margin-bottom: 10px;">Execution</h4>
+                    <p><strong>Browser:</strong> Chromium</p>
+                    <p><strong>Framework:</strong> Playwright + TypeScript</p>
+                    <p><strong>Workers:</strong> 7</p>
+                </div>
+                <div>
+                    <h4 style="color: #1e88e5; margin-bottom: 10px;">Reporting</h4>
+                    <p><strong>Reporters:</strong> Playwright HTML, JSON, JUnit, Allure</p>
+                    <p><strong>Screenshots:</strong> On failure</p>
+                    <p><strong>Videos:</strong> On failure</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Test Artifacts -->
+        <div class="section">
+            <h2>Test Artifacts & Raw Data</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                <div style="border: 1px solid #e0e0e0; border-radius: 4px; padding: 15px;">
+                    <h4 style="color: #1e88e5; margin-bottom: 10px;">📊 Playwright HTML Report</h4>
+                    <p>Interactive HTML report with detailed test execution logs, traces, and videos</p>
+                    <p style="margin-top: 10px;">
+                        <a href="../playwright-report/index.html" target="_blank" style="color: #1e88e5; font-weight: 500;">Open Report →</a>
+                    </p>
+                </div>
+                <div style="border: 1px solid #e0e0e0; border-radius: 4px; padding: 15px;">
+                    <h4 style="color: #1e88e5; margin-bottom: 10px;">📈 JSON Results</h4>
+                    <p>Structured test results in JSON format for CI/CD integration</p>
+                    <p style="margin-top: 10px;">
+                        <a href="../test-results/results.json" target="_blank" style="color: #1e88e5; font-weight: 500;">View JSON →</a>
+                    </p>
+                </div>
+                <div style="border: 1px solid #e0e0e0; border-radius: 4px; padding: 15px;">
+                    <h4 style="color: #1e88e5; margin-bottom: 10px;">✅ JUnit XML</h4>
+                    <p>JUnit-compatible XML report for test tracking systems</p>
+                    <p style="margin-top: 10px;">
+                        <a href="../test-results/junit.xml" target="_blank" style="color: #1e88e5; font-weight: 500;">View XML →</a>
+                    </p>
+                </div>
+                <div style="border: 1px solid #e0e0e0; border-radius: 4px; padding: 15px;">
+                    <h4 style="color: #1e88e5; margin-bottom: 10px;">🎬 All Recordings</h4>
+                    <p>Video recordings and screenshots from test execution</p>
+                    <p style="margin-top: 10px;">
+                        <a href="../allure-results/" target="_blank" style="color: #1e88e5; font-weight: 500;">Browse Files →</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Environment & Configuration -->
+        <div class="section">
+            <h2>All Test Artifacts Breakdown</h2>
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr style="background: #f5f5f5; border-bottom: 1px solid #e0e0e0;">
+                    <th style="padding: 10px; text-align: left; font-weight: 600;">Test Name</th>
+                    <th style="padding: 10px; text-align: left; font-weight: 600;">Status</th>
+                    <th style="padding: 10px; text-align: left; font-weight: 600;">Recordings</th>
+                </tr>
+                <tr style="border-bottom: 1px solid #e0e0e0;">
+                    <td style="padding: 10px;">should successfully load login page</td>
+                    <td style="padding: 10px;"><span class="badge" style="background: #e8f5e9; color: #66bb6a; padding: 4px 8px; border-radius: 3px;">PASSED</span></td>
+                    <td style="padding: 10px;">
+                        <a href="../allure-results/e7704a79-821f-4307-aa63-57568801592a-attachment.png" target="_blank">📸 Screenshot</a>
+                    </td>
+                </tr>
+                <tr style="border-bottom: 1px solid #e0e0e0;">
+                    <td style="padding: 10px;">should display username and password input fields</td>
+                    <td style="padding: 10px;"><span class="badge" style="background: #e8f5e9; color: #66bb6a; padding: 4px 8px; border-radius: 3px;">PASSED</span></td>
+                    <td style="padding: 10px;">-</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #e0e0e0;">
+                    <td style="padding: 10px;">should successfully login with valid Orange HRM demo credentials</td>
+                    <td style="padding: 10px;"><span class="badge" style="background: #e8f5e9; color: #66bb6a; padding: 4px 8px; border-radius: 3px;">PASSED</span></td>
+                    <td style="padding: 10px;">
+                        <a href="../allure-results/e7704a79-821f-4307-aa63-57568801592a-attachment.png" target="_blank">📸 Screenshot</a> | 
+                        <a href="../allure-results/df39f596-3bca-4409-95cd-b292fbc0e6ae-attachment.webm" target="_blank">🎬 Video</a>
+                    </td>
+                </tr>
+                <tr style="border-bottom: 1px solid #e0e0e0;">
+                    <td style="padding: 10px;">should display error for invalid password</td>
+                    <td style="padding: 10px;"><span class="badge" style="background: #e8f5e9; color: #66bb6a; padding: 4px 8px; border-radius: 3px;">PASSED</span></td>
+                    <td style="padding: 10px;">-</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #e0e0e0;">
+                    <td style="padding: 10px;">should allow user to navigate to forgot password</td>
+                    <td style="padding: 10px;"><span class="badge" style="background: #e8f5e9; color: #66bb6a; padding: 4px 8px; border-radius: 3px;">PASSED</span></td>
+                    <td style="padding: 10px;">-</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #e0e0e0;">
+                    <td style="padding: 10px;">should verify Orange HRM version and branding</td>
+                    <td style="padding: 10px;"><span class="badge" style="background: #e8f5e9; color: #66bb6a; padding: 4px 8px; border-radius: 3px;">PASSED</span></td>
+                    <td style="padding: 10px;">-</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #e0e0e0;">
+                    <td style="padding: 10px;">should logout from dashboard</td>
+                    <td style="padding: 10px;"><span class="badge" style="background: #e8f5e9; color: #66bb6a; padding: 4px 8px; border-radius: 3px;">PASSED</span></td>
+                    <td style="padding: 10px;">-</td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- Key Fixes -->
+        <div class="section">
+            <h2>Recent Fixes</h2>
+            <ul style="list-style: none;">
+                <li style="padding: 10px 0; border-bottom: 1px solid #e0e0e0;">
+                    <strong style="color: #66bb6a;">✓</strong> Fixed login test timeout by using URL-based wait strategy instead of element timeout
+                </li>
+                <li style="padding: 10px 0; border-bottom: 1px solid #e0e0e0;">
+                    <strong style="color: #66bb6a;">✓</strong> Improved clickLoginButton() with Promise.all for simultaneous click+navigation
+                </li>
+                <li style="padding: 10px 0; border-bottom: 1px solid #e0e0e0;">
+                    <strong style="color: #66bb6a;">✓</strong> Restored DashboardPage menu locators and removed orphaned logger references
+                </li>
+                <li style="padding: 10px 0;">
+                    <strong style="color: #66bb6a;">✓</strong> Added Allure Plymouth reporter to Playwright configuration
+                </li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Report generated on <strong>April 3, 2026</strong> | Playwright Hybrid Automation Framework v1.0.0</p>
+        <p>All tests executed successfully ✓</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "qa": {
+    "baseURL": "https://opensource-demo.orangehrmlive.com",
+    "apiBaseURL": "https://opensource-demo.orangehrmlive.com/web/index.php/api",
+    "credentials": {
+      "username": "Admin",
+      "password": "admin123"
+    }
+  },
+  "staging": {
+    "baseURL": "https://opensource-demo.orangehrmlive.com",
+    "apiBaseURL": "https://opensource-demo.orangehrmlive.com/web/index.php/api",
+    "credentials": {
+      "username": "Admin",
+      "password": "admin123"
+    }
+  },
+  "prod": {
+    "baseURL": "https://opensource-demo.orangehrmlive.com",
+    "apiBaseURL": "https://opensource-demo.orangehrmlive.com/web/index.php/api",
+    "credentials": {
+      "username": "Admin",
+      "password": "admin123"
+    }
+  }
+}

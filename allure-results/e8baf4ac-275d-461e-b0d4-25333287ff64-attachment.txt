@@ -1,0 +1,24 @@
+[2026-04-04 00:17:02.559 +0530] INFO: ✓ Login successful, ready for user creation tests
+    module: "OrangeHRM-AddUserTests"
+[2026-04-04 00:17:02.559 +0530] INFO: Test: Validate password requirements
+    module: "OrangeHRM-AddUserTests"
+[2026-04-04 00:17:03.015 +0530] INFO: ✓ Add User page accessed
+    module: "OrangeHRM-AddUserTests"
+[2026-04-04 00:17:03.027 +0530] INFO: ✓ Password field found in form
+    module: "OrangeHRM-AddUserTests"
+[2026-04-04 00:17:03.031 +0530] INFO: ✓ Password validation form is present
+    module: "OrangeHRM-AddUserTests"
+[2026-04-04 00:17:03.055 +0530] INFO: Test cleanup completed
+    module: "OrangeHRM-AddUserTests"
+[2026-04-04 00:17:03.371 +0530] INFO: Setting up test: Initializing pages
+    module: "OrangeHRM-AddUserTests"
+[2026-04-04 00:17:10.374 +0530] INFO: ✓ Login successful, ready for user creation tests
+    module: "OrangeHRM-AddUserTests"
+[2026-04-04 00:17:10.374 +0530] INFO: Test: Cancel user creation
+    module: "OrangeHRM-AddUserTests"
+[2026-04-04 00:17:12.631 +0530] INFO: ✓ Clicked Cancel button
+    module: "OrangeHRM-AddUserTests"
+[2026-04-04 00:17:13.664 +0530] INFO: ✓ Successfully cancelled and navigated away from form
+    module: "OrangeHRM-AddUserTests"
+[2026-04-04 00:17:13.704 +0530] INFO: Test cleanup completed
+    module: "OrangeHRM-AddUserTests"

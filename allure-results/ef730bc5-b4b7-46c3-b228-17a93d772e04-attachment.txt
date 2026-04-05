@@ -1,0 +1,16 @@
+[2026-04-04 00:18:15.721 +0530] INFO: Test: Verify Orange HRM branding elements
+    module: "OrangeHRM-LoginTests"
+[2026-04-04 00:18:15.730 +0530] INFO: ✓ Orange HRM branding verified
+    module: "OrangeHRM-LoginTests"
+[2026-04-04 00:18:15.759 +0530] INFO: Test cleanup completed
+    module: "OrangeHRM-LoginTests"
+[2026-04-04 00:18:15.966 +0530] INFO: Setting up test: Initializing LoginPage
+    module: "OrangeHRM-LoginTests"
+[2026-04-04 00:18:19.754 +0530] INFO: Test: Login and logout flow
+    module: "OrangeHRM-LoginTests"
+[2026-04-04 00:18:23.527 +0530] INFO: ✓ Dashboard loaded after login
+    module: "OrangeHRM-LoginTests"
+[2026-04-04 00:18:23.583 +0530] WARN (Error): Logout interaction encountered an issue
+    module: "OrangeHRM-LoginTests"
+[2026-04-04 00:18:23.645 +0530] INFO: Test cleanup completed
+    module: "OrangeHRM-LoginTests"

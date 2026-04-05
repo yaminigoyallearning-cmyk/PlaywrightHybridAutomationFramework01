@@ -1,0 +1,50 @@
+{
+  "name": "playwright-hybrid-automation-framework",
+  "version": "1.0.0",
+  "description": "Hybrid Automation Framework for UI and API Testing using Playwright and TypeScript",
+  "main": "index.js",
+  "scripts": {
+    "test:ui": "playwright test tests/ui --project=chromium",
+    "test:ui:headed": "playwright test tests/ui --project=chromium --headed",
+    "test:api": "playwright test tests/api",
+    "test:all": "playwright test",
+    "test:qa": "TEST_ENV=qa playwright test",
+    "test:staging": "TEST_ENV=staging playwright test",
+    "test:prod": "TEST_ENV=prod playwright test",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright show-report",
+    "lint": "eslint . --ext .ts",
+    "format": "prettier --write \"**/*.ts\"",
+    "type-check": "tsc --noEmit"
+  },
+  "keywords": [
+    "playwright",
+    "automation",
+    "testing",
+    "typescript",
+    "api",
+    "ui",
+    "e2e"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "@types/node": "^20.10.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "allure-commandline": "^2.38.1",
+    "allure-playwright": "^3.6.0",
+    "eslint": "^8.54.0",
+    "prettier": "^3.1.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "axios": "^1.6.2",
+    "dotenv": "^16.3.1",
+    "exceljs": "^4.3.0",
+    "pino": "^8.17.2",
+    "pino-pretty": "^10.2.3",
+    "xlsx": "^0.18.5"
+  }
+}

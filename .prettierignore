@@ -1,0 +1,10 @@
+# Prettier ignore rules
+node_modules
+dist
+build
+test-results
+playwright-report
+coverage
+.env*
+*.pem
+*.key

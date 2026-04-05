@@ -1,0 +1,6 @@
+[2026-04-04 00:17:44.176 +0530] INFO: ✓ User role field is present on the form
+    module: "OrangeHRM-AddUserTests"
+[2026-04-04 00:17:44.212 +0530] INFO: Test cleanup completed
+    module: "OrangeHRM-AddUserTests"
+[2026-04-04 00:17:44.587 +0530] INFO: Setting up test: Initializing LoginPage
+    module: "OrangeHRM-LoginTests"

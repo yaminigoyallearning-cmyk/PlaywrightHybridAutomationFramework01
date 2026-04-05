@@ -1,0 +1,27 @@
+{
+  "validCredentials": {
+    "username": "Admin",
+    "password": "admin123"
+  },
+  "invalidCredentials": {
+    "username": "Admin",
+    "password": "WrongPassword"
+  },
+  "demoUsers": [
+    {
+      "username": "Admin",
+      "password": "admin123",
+      "role": "Administrator",
+      "description": "Default admin user for Orange HRM demo"
+    }
+  ],
+  "testData": {
+    "employee": {
+      "firstName": "John",
+      "lastName": "Doe",
+      "employeeId": "EMP-001"
+    },
+    "department": "Engineering",
+    "location": "USA"
+  }
+}

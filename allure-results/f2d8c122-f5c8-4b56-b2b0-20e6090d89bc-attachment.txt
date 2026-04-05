@@ -1,0 +1,14 @@
+[2026-04-04 00:17:14.116 +0530] INFO: Setting up test: Initializing pages
+    module: "OrangeHRM-AddUserTests"
+[2026-04-04 00:17:21.107 +0530] INFO: ✓ Login successful, ready for user creation tests
+    module: "OrangeHRM-AddUserTests"
+[2026-04-04 00:17:21.108 +0530] INFO: Test: Verify user appears in list
+    module: "OrangeHRM-AddUserTests"
+[2026-04-04 00:17:22.619 +0530] INFO: Creating user: testuser_1775242042620
+    module: "OrangeHRM-AddUserTests"
+[2026-04-04 00:17:24.252 +0530] INFO: ✓ Navigated to user list
+    module: "OrangeHRM-AddUserTests"
+[2026-04-04 00:17:24.288 +0530] INFO: ✓ User list page accessible
+    module: "OrangeHRM-AddUserTests"
+[2026-04-04 00:17:24.327 +0530] INFO: Test cleanup completed
+    module: "OrangeHRM-AddUserTests"

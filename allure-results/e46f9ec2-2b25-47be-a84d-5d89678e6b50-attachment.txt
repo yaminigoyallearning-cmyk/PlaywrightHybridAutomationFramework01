@@ -1,0 +1,6 @@
+[2026-04-04 00:16:37.614 +0530] INFO: Setting up test: Initializing pages
+    module: "OrangeHRM-AddUserTests"
+[2026-04-04 00:16:44.461 +0530] INFO: ✓ Login successful, ready for user creation tests
+    module: "OrangeHRM-AddUserTests"
+[2026-04-04 00:16:44.461 +0530] INFO: Test: Create a new user
+    module: "OrangeHRM-AddUserTests"

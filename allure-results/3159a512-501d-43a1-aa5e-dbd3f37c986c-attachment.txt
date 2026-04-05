@@ -1,0 +1,8 @@
+[2026-04-04 00:17:24.777 +0530] INFO: Setting up test: Initializing pages
+    module: "OrangeHRM-AddUserTests"
+[2026-04-04 00:17:31.840 +0530] INFO: ✓ Login successful, ready for user creation tests
+    module: "OrangeHRM-AddUserTests"
+[2026-04-04 00:17:31.841 +0530] INFO: Test: Validate required field validation
+    module: "OrangeHRM-AddUserTests"
+[2026-04-04 00:17:33.404 +0530] INFO: ⚠ Save button is enabled, checking for validation errors
+    module: "OrangeHRM-AddUserTests"

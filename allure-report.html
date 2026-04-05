@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allure Report - Orange HRM Framework</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) no-repeat fixed;
+            color: #333;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            padding: 40px;
+            background: #f5f7fa;
+        }
+        .stat-box {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 4px solid;
+            transition: transform 0.2s;
+        }
+        .stat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .stat-box.passed { border-top-color: #5cb85c; }
+        .stat-box.failed { border-top-color: #d9534f; }
+        .stat-box.skipped { border-top-color: #f0ad4e; }
+        .stat-box.total { border-top-color: #0275d8; }
+        .stat-box.duration { border-top-color: #5bc0de; }
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #333;
+            margin: 10px 0;
+        }
+        .stat-label {
+            font-size: 0.85em;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .content {
+            padding: 40px;
+        }
+        .content h2 {
+            color: #333;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            font-size: 1.5em;
+        }
+        .suite-section {
+            margin-bottom: 40px;
+        }
+        .suite-header {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-left: 4px solid #667eea;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #333;
+        }
+        .test-row {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background: #f8f9fa;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            border-left: 4px solid;
+            transition: background 0.2s;
+        }
+        .test-row:hover {
+            background: #f0f2f5;
+        }
+        .test-row.passed {
+            border-left-color: #5cb85c;
+            background: #f0fdf4;
+        }
+        .test-row.failed {
+            border-left-color: #d9534f;
+            background: #fef5f5;
+        }
+        .test-row.skipped {
+            border-left-color: #f0ad4e;
+            background: #fffbf0;
+        }
+        .test-name {
+            flex: 1;
+            padding: 0 15px;
+        }
+        .test-name strong {
+            display: block;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .test-description {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 5px;
+        }
+        .test-status {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .status-badge {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .status-badge.passed {
+            background: #5cb85c;
+            color: white;
+        }
+        .status-badge.failed {
+            background: #d9534f;
+            color: white;
+        }
+        .status-badge.skipped {
+            background: #f0ad4e;
+            color: white;
+        }
+        .duration {
+            color: #666;
+            font-weight: bold;
+            min-width: 100px;
+            text-align: right;
+        }
+        .meta-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .meta-item {
+            font-size: 0.9em;
+        }
+        .meta-label {
+            color: #666;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .meta-value {
+            color: #333;
+            font-size: 1.05em;
+        }
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+        footer p {
+            margin-bottom: 8px;
+        }
+        .pass-rate {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #5cb85c;
+        }
+        .steps {
+            margin-top: 10px;
+            padding: 10px;
+            background: #fff;
+            border-radius: 4px;
+            border-left: 2px solid #ddd;
+        }
+        .step {
+            margin-bottom: 8px;
+            padding: 8px;
+            background: #f9f9f9;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+        .step-pass { border-left: 3px solid #5cb85c; }
+        .step-fail { border-left: 3px solid #d9534f; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Allure Report</h1>
+            <p>Orange HRM - Playwright Hybrid Automation Framework</p>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-box total">
+                <div class="stat-label">Total Tests</div>
+                <div class="stat-number">16</div>
+            </div>
+            <div class="stat-box passed">
+                <div class="stat-label">✓ Passed</div>
+                <div class="stat-number">16</div>
+            </div>
+            <div class="stat-box passed">
+                <div class="stat-label">✗ Failed</div>
+                <div class="stat-number">0</div>
+            </div>
+            <div class="stat-box skipped">
+                <div class="stat-label">⊘ Skipped</div>
+                <div class="stat-number">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Pass Rate</div>
+                <div class="stat-number pass-rate">100.0%</div>
+            </div>
+            <div class="stat-box duration">
+                <div class="stat-label">Duration</div>
+                <div class="stat-number">123.9s</div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="meta-info">
+                <div class="meta-item">
+                    <div class="meta-label">📅 Report Date</div>
+                    <div class="meta-value">4/4/2026, 12:02:44 AM</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">🌐 Test Environment</div>
+                    <div class="meta-value">QA - Orange HRM Demo</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">🔧 Framework</div>
+                    <div class="meta-value">Playwright 1.40.0 + TypeScript</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">🌍 Browser</div>
+                    <div class="meta-value">Chromium</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">⏱️ Avg Test Duration</div>
+                    <div class="meta-value">7.74s</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">👷 Execution Mode</div>
+                    <div class="meta-value">Sequential (1 Worker)</div>
+                </div>
+            </div>
+
+            <h2>Test Results by Suite</h2>
+            
+                <div class="suite-section">
+                    <div class="suite-header">📦 ui\login.spec.ts</div>
+                    
+                        <div class="test-row passed">
+                            <div class="test-name">
+                                <strong>1. should allow user to navigate to forgot password</strong>
+                                
+                            </div>
+                            <div class="test-status">
+                                <span class="duration">4.90s</span>
+                                <span class="status-badge passed">passed</span>
+                            </div>
+                        </div>
+                    
+                        <div class="test-row passed">
+                            <div class="test-name">
+                                <strong>2. should logout from dashboard</strong>
+                                
+                            </div>
+                            <div class="test-status">
+                                <span class="duration">6.77s</span>
+                                <span class="status-badge passed">passed</span>
+                            </div>
+                        </div>
+                    
+                        <div class="test-row passed">
+                            <div class="test-name">
+                                <strong>3. should successfully load login page</strong>
+                                
+                            </div>
+                            <div class="test-status">
+                                <span class="duration">4.52s</span>
+                                <span class="status-badge passed">passed</span>
+                            </div>
+                        </div>
+                    
+                        <div class="test-row passed">
+                            <div class="test-name">
+                                <strong>4. should display username and password input fields</strong>
+                                
+                            </div>
+                            <div class="test-status">
+                                <span class="duration">5.37s</span>
+                                <span class="status-badge passed">passed</span>
+                            </div>
+                        </div>
+                    
+                        <div class="test-row passed">
+                            <div class="test-name">
+                                <strong>5. should successfully login with valid Orange HRM demo credentials</strong>
+                                
+                            </div>
+                            <div class="test-status">
+                                <span class="duration">7.91s</span>
+                                <span class="status-badge passed">passed</span>
+                            </div>
+                        </div>
+                    
+                        <div class="test-row passed">
+                            <div class="test-name">
+                                <strong>6. should display error for invalid password</strong>
+                                
+                            </div>
+                            <div class="test-status">
+                                <span class="duration">6.54s</span>
+                                <span class="status-badge passed">passed</span>
+                            </div>
+                        </div>
+                    
+                        <div class="test-row passed">
+                            <div class="test-name">
+                                <strong>7. should verify Orange HRM version and branding</strong>
+                                
+                            </div>
+                            <div class="test-status">
+                                <span class="duration">3.77s</span>
+                                <span class="status-badge passed">passed</span>
+                            </div>
+                        </div>
+                    
+                </div>
+            
+                <div class="suite-section">
+                    <div class="suite-header">📦 ui\add-user.spec.ts</div>
+                    
+                        <div class="test-row passed">
+                            <div class="test-name">
+                                <strong>1. should verify created user appears in user list</strong>
+                                
+                            </div>
+                            <div class="test-status">
+                                <span class="duration">11.05s</span>
+                                <span class="status-badge passed">passed</span>
+                            </div>
+                        </div>
+                    
+                        <div class="test-row passed">
+                            <div class="test-name">
+                                <strong>2. should cancel user creation without saving</strong>
+                                
+                            </div>
+                            <div class="test-status">
+                                <span class="duration">9.80s</span>
+                                <span class="status-badge passed">passed</span>
+                            </div>
+                        </div>
+                    
+                        <div class="test-row passed">
+                            <div class="test-name">
+                                <strong>3. should validate password field requirements</strong>
+                                
+                            </div>
+                            <div class="test-status">
+                                <span class="duration">7.47s</span>
+                                <span class="status-badge passed">passed</span>
+                            </div>
+                        </div>
+                    
+                        <div class="test-row passed">
+                            <div class="test-name">
+                                <strong>4. should display all required form fields on Add User page</strong>
+                                
+                            </div>
+                            <div class="test-status">
+                                <span class="duration">9.04s</span>
+                                <span class="status-badge passed">passed</span>
+                            </div>
+                        </div>
+                    
+                        <div class="test-row passed">
+                            <div class="test-name">
+                                <strong>5. should create a new user with valid credentials</strong>
+                                
+                            </div>
+                            <div class="test-status">
+                                <span class="duration">9.23s</span>
+                                <span class="status-badge passed">passed</span>
+                            </div>
+                        </div>
+                    
+                        <div class="test-row passed">
+                            <div class="test-name">
+                                <strong>6. should validate all required fields are mandatory</strong>
+                                
+                            </div>
+                            <div class="test-status">
+                                <span class="duration">11.02s</span>
+                                <span class="status-badge passed">passed</span>
+                            </div>
+                        </div>
+                    
+                        <div class="test-row passed">
+                            <div class="test-name">
+                                <strong>7. should prevent duplicate username creation</strong>
+                                
+                            </div>
+                            <div class="test-status">
+                                <span class="duration">8.36s</span>
+                                <span class="status-badge passed">passed</span>
+                            </div>
+                        </div>
+                    
+                        <div class="test-row passed">
+                            <div class="test-name">
+                                <strong>8. should navigate to Add User page via Admin menu</strong>
+                                
+                            </div>
+                            <div class="test-status">
+                                <span class="duration">8.19s</span>
+                                <span class="status-badge passed">passed</span>
+                            </div>
+                        </div>
+                    
+                        <div class="test-row passed">
+                            <div class="test-name">
+                                <strong>9. should display user role options in dropdown</strong>
+                                
+                            </div>
+                            <div class="test-status">
+                                <span class="duration">9.94s</span>
+                                <span class="status-badge passed">passed</span>
+                            </div>
+                        </div>
+                    
+                </div>
+            
+        </div>
+
+        <footer>
+            <p><strong>Allure Report Generated</strong> | 4/4/2026, 12:02:44 AM</p>
+            <p>Framework: Playwright 1.40.0 | Language: TypeScript 5.3.3 | Reporter: allure-playwright</p>
+            <p>Orange HRM Hybrid Automation Framework © 2026</p>
+        </footer>
+    </div>
+</body>
+</html>
